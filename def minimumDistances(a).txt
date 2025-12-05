@@ -1,0 +1,25 @@
+def minimumDistances(a):
+    last_seen = {}
+    min_dist = float('inf')
+
+    for i, value in enumerate(a):
+        if value in last_seen:
+            dist = i - last_seen[value]
+            min_dist = min(min_dist, dist)
+        last_seen[value] = i
+
+    return min_dist if min_dist != float('inf') else -1
+
+
+if __name__ == '__main__':
+    n = int(input().strip())
+    a = list(map(int, input().rstrip().split()))
+    result = minimumDistances(a)
+
+    # Use OUTPUT_PATH if available, else print
+    import os
+    if 'OUTPUT_PATH' in os.environ:
+        with open(os.environ['OUTPUT_PATH'], 'w') as fptr:
+            fptr.write(str(result) + '\n')
+    else:
+        print(result)
